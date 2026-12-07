@@ -58,6 +58,9 @@ app = FastAPI(
     version="1.0.0",
     docs_url="/docs" if ENVIRONMENT == "development" else None,
     redoc_url="/redoc" if ENVIRONMENT == "development" else None,
+    # The schema lists every endpoint and its parameters: production does not
+    # publish it (on 2026-12-06 the attacker kept asking for it)
+    openapi_url="/openapi.json" if ENVIRONMENT == "development" else None,
 )
 
 limiter = Limiter(key_func=get_remote_address)
