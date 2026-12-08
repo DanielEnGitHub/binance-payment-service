@@ -14,12 +14,12 @@ primary_region = "fra"
 
 [http_service]
   auto_start_machines = true
-  # Stops when idle and the proxy starts it again on the next request: a
-  # machine that hangs comes back clean, and an idle month is not billed
-  auto_stop_machines = "stop"
+  # Always on: a stopped machine made the first payment check after an idle
+  # spell wait for a cold start
+  auto_stop_machines = "off"
   force_https = true
   internal_port = 8080
-  min_machines_running = 0
+  min_machines_running = 1
 
   [[http_service.checks]]
   grace_period = "10s"
